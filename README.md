@@ -1,4 +1,4 @@
-# AI Agents in Python
+# AI Study Guide Generator
 
 ## Description
 
@@ -271,47 +271,11 @@ the Qwen3:4b model locally.
 - [x] File-writing errors handled.
 - [x] Complete study guide passed structural validation.
 
-## Reflection
+## Challenges and what I learned
 
-### 1. What is the difference between a direct LLM call and an AI agent?
-
-A direct LLM call sends a prompt to a model and receives
-a response. An AI agent combines a model with instructions,
-a specific role, execution logic, and optional tools.
-Agents can also work together to complete larger tasks.
-
-### 2. What role does each agent have in the system?
-
-The Explainer Agent explains the topic and provides an example.
-The Practice Designer Agent creates an exercise based on the
-explanation. The Reviewer Agent reviews the draft and suggests
-improvements.
-
-### 3. What role does each tool have in the system?
-
-The file-writing tool saves the generated Markdown content.
-The validation tool checks whether all required sections are
-present. Both tools perform predictable actions without
-depending on an AI model.
-
-### 4. What was the most difficult part of the project?
-
-The most difficult part was understanding asynchronous
-execution, session management, and passing information between
-agents using Google ADK.
-
-Separating agent execution into a reusable function made
-the workflow easier to understand and maintain.
-
-### 5. What limitation did you observe when using your selected model?
-
-The Qwen3:4b model sometimes produced minor formatting issues
-and inaccurate review comments.
-
-For example, the Reviewer Agent reported a typo that was not
-actually present in the generated exercise.
-
-Running multiple agents locally also increased the response time.
+- **Async agents and sessions.** Google ADK runs each agent asynchronously inside a session, and passing one agent's output into the next took me a while to get right. Moving the runner and session setup into one reusable `run_agent()` function made the pipeline in `main.py` much easier to follow.
+- **Agents vs. a single prompt.** A direct LLM call just returns text. Here each agent has one role and its own instructions, and the predictable steps, checking sections and writing the file, are plain Python functions that don't depend on the model.
+- **Working with a small local model.** Qwen3:4b sometimes breaks the Markdown format, and once the reviewer reported a typo that wasn't in the exercise. The validator catches missing sections in code, but it can't catch wrong content, which is why accuracy is listed under the known limitations. Running three agents in a row locally is also slow.
 
 ## Known Limitations
 
