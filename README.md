@@ -221,22 +221,23 @@ It returns the validation status and a list of missing sections.
 
 ## Workflow
 
-```text
-Topic Input
-    ↓
-Explainer Agent
-    ↓
-Practice Designer Agent
-    ↓
-Draft Study Guide
-    ↓
-Reviewer Agent
-    ↓
-Final Markdown Assembly
-    ↓
-Validation Tool
-    ↓
-File Writer Tool
+```mermaid
+flowchart TD
+    T[Topic from input] --> K[Check .env and Ollama]
+    K --> E[Explainer agent]
+    E --> P[Practice designer agent]
+    P --> D[Draft study guide]
+    D --> R[Reviewer agent]
+    R --> F[Final Markdown]
+    F --> V[validate_required_sections]
+    V --> S[save_markdown_file]
+    S --> O[(output/study_guide.md)]
+    subgraph LM [Local model]
+        L[LiteLLM] --> Q[Ollama running qwen3:4b]
+    end
+    E -.-> L
+    P -.-> L
+    R -.-> L
 ```
 
 Google ADK manages agent execution and sessions.
